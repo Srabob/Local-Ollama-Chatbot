@@ -1,72 +1,70 @@
-🤖 Local Ollama Chatbot
-A professional, lightweight Python chatbot powered by Meta's Llama 3.2 and managed via LangChain. This project runs entirely on your local hardware, ensuring 100% data privacy and zero latency from external APIs.
+🤖 Local Ollama Chatbot 
+A private, web-based chatbot powered by Meta's Llama 3.2 and LangChain. This application provides a modern ChatGPT-like experience while running entirely on your local machine for 100% data privacy.
 
 🌟 Key Features
-Complete Privacy: No data is sent to the cloud; everything stays on your machine.
+Modern Web UI: Built with Streamlit for a clean, responsive chat interface.
 
-Contextual Memory: Uses LangChain's state management to remember previous parts of the conversation.
+Persistent Session Memory: Uses Streamlit Session State to maintain conversation context.
 
-Optimized Performance: Specifically configured for the Llama 3.2 model for a balance of speed and intelligence.
+100% Private: No external API calls; your data never leaves your hardware.
 
-Virtual Environment Ready: Includes a clean setup guide to keep your global Python installation tidy.
-## 📁 Project Structure
+Llama 3.2 Optimized: Fine-tuned prompt templates for high-quality responses from the Llama 3.2 model.
 
+📁 Project Structure
 ```text
 local-ollama-chatbot/
-├── .gitignore          # Instructions for Git to ignore the virtual environment
-├── main.py             # The core Python logic for the chatbot
-├── README.md           # Project documentation and setup guide
-└── requirements.txt    # List of dependencies (LangChain, Ollama, etc.)
-
+├── .gitignore          # Prevents heavy venv files from being pushed to GitHub
+├── main.py             # Streamlit application logic & LangChain orchestration
+├── README.md           # Project documentation
+└── requirements.txt    # Project dependencies (Streamlit, LangChain, Ollama)
 🛠️ Getting Started
 1. Prerequisites
 Python 3.10+
 
-Ollama: Download Ollama here.
+Ollama: Download here.
 
-Download the Model: Open your terminal and run:
+Model Setup: Run the following in your terminal:
 
 Bash
 ollama pull llama3.2
 2. Installation
-Clone this repository and navigate into the folder:
+Clone the repository and enter the directory:
 
 Bash
 git clone https://github.com/srabob/local-ollama-chatbot.git
 cd local-ollama-chatbot
 3. Setup Virtual Environment
-Create and activate a virtual environment to manage dependencies:
+Create and activate your environment:
 
 Bash
-# Create the environment
+# Create
 python -m venv chatbot
 
-# Activate it (Windows)
+# Activate (Windows)
 .\chatbot\Scripts\activate
 
-# Activate it (macOS/Linux)
+# Activate (macOS/Linux)
 source chatbot/bin/activate
 4. Install Dependencies
-Install the necessary libraries using the provided requirements file:
-
 Bash
 pip install -r requirements.txt
 🚀 Usage
-Run the chatbot by executing the main script:
+Launch the web application using the Streamlit command:
 
 Bash
-python main.py
-To Chat: Simply type your message and hit Enter.
+python -m streamlit run main.py
+Local URL: http://localhost:8501
 
-To Exit: Type exit to close the session.
+Open the link in your browser to start chatting with your local AI.
 
 🧠 Technical Overview
-This chatbot uses the OllamaLLM class from LangChain to interface with the local Ollama server.
+This project demonstrates the transition from a terminal-based script to a stateful web application.
 
-The conversation flow is managed by a ChatPromptTemplate that injects a {context} variable. This variable stores the history of the current session, allowing the model to answer follow-up questions accurately.
+Orchestration: Managed by LangChain Expression Language (LCEL).
 
-Python
-# The core logic behind the memory
-context += f"\nUser: {user_input}\nAI: {result}"
+Memory: Implemented via st.session_state to store message history and provide the LLM with relevant conversation context.
+
+UI/UX: Utilizes st.chat_message and st.chat_input for a seamless user experience.
+
 📜 License
-This project is licensed under the MIT License - see the LICENSE file for details.
+Distributed under the MIT License. See LICENSE for more information.
